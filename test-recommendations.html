@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Recommendations Toggle</title>
+    <style>
+        .recommendations-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 0 10px;
+        }
+
+        .recommendations-content--open {
+            max-height: 2000px;
+            transition: max-height 0.7s ease-in;
+            padding: 10px;
+        }
+
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Recommendations Toggle</h1>
+    
+    <button class="button" id="toggleRecomendaciones">Mostrar/Ocultar Recomendaciones</button>
+    
+    <div class="recommendations-content" id="recomendacionesContent">
+        <h2>Recomendaciones de Prueba</h2>
+        <p>Este contenido debería aparecer y desaparecer cuando haces clic en el botón.</p>
+        <p>Si ves esto expandido, el toggle funciona correctamente.</p>
+        <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+    </div>
+
+    <script>
+        console.log('🧪 Test recommendations loaded');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('toggleRecomendaciones');
+            const content = document.getElementById('recomendacionesContent');
+            
+            console.log('Toggle button:', toggleBtn);
+            console.log('Content:', content);
+            
+            if (toggleBtn && content) {
+                toggleBtn.addEventListener('click', () => {
+                    console.log('Button clicked!');
+                    const isOpen = content.classList.toggle('recommendations-content--open');
+                    console.log('Is open:', isOpen);
+                    console.log('Classes:', content.className);
+                });
+            } else {
+                console.error('Elements not found!');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -29,11 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeSwitcher = document.getElementById('themeSwitcher');
     console.log('🎨 Theme switcher encontrado:', themeSwitcher);
     
-    const currentTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    themeSwitcher.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+    if (themeSwitcher) {
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeSwitcher.textContent = currentTheme === 'light' ? '🌙' : '☀️';
 
-    themeSwitcher.addEventListener('click', () => {
+        themeSwitcher.addEventListener('click', () => {
         console.log('🎨 Theme switcher clickeado');
         let theme = document.documentElement.getAttribute('data-theme');
         if (theme === 'light') {
@@ -43,9 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
             theme = 'light';
             themeSwitcher.textContent = '🌙';
         }
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-    });
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        });
+    } else {
+        console.error('❌ Theme switcher element not found');
+    }
 
     // Recommendations toggle functionality
     const toggleRecomendacionesBtn = document.getElementById('toggleRecomendaciones');
@@ -53,12 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('📋 Botón recomendaciones encontrado:', toggleRecomendacionesBtn);
     console.log('📋 Contenido recomendaciones encontrado:', recomendacionesContent);
     
-    toggleRecomendacionesBtn.addEventListener('click', () => {
+    if (toggleRecomendacionesBtn && recomendacionesContent) {
+        toggleRecomendacionesBtn.addEventListener('click', () => {
         console.log('📋 Botón recomendaciones clickeado');
-        const isOpen = recomendacionesContent.classList.toggle('open');
-        toggleRecomendacionesBtn.setAttribute('aria-expanded', isOpen.toString());
-        recomendacionesContent.setAttribute('aria-hidden', (!isOpen).toString());
-    });
+            const isOpen = recomendacionesContent.classList.toggle('open');
+            toggleRecomendacionesBtn.setAttribute('aria-expanded', isOpen.toString());
+            recomendacionesContent.setAttribute('aria-hidden', (!isOpen).toString());
+        });
+    } else {
+        console.error('❌ Recommendations toggle elements not found');
+    }
 
     // DOM elements
     const insomniaForm = document.getElementById('insomniaForm');
@@ -171,9 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let sortedRegistros = []; // Cache for sorted registros
 
+    // Flag to track if event listener is already attached
+    let eventListenerAttached = false;
+
     // Render registros function
     const renderRegistros = () => {
-        // Clear existing event listeners by replacing container content
+        // Clear existing content
         registrosGuardadosContainer.innerHTML = '';
 
         if (registros.length === 0) {
@@ -211,8 +222,11 @@ document.addEventListener('DOMContentLoaded', () => {
             registrosGuardadosContainer.appendChild(div);
         });
 
-        // Add event listeners using event delegation for better performance
-        registrosGuardadosContainer.addEventListener('click', handleRegistroActions);
+        // Add event listener only once using event delegation
+        if (!eventListenerAttached) {
+            registrosGuardadosContainer.addEventListener('click', handleRegistroActions);
+            eventListenerAttached = true;
+        }
     };
 
     // Event delegation handler for registro actions
@@ -553,6 +567,23 @@ document.addEventListener('DOMContentLoaded', () => {
         currentRegistroForPdf = null;
         showPdfPreview(sortedRegistros);
     });
+
+    // Delete all data button handler
+    const borrarTodosBtn = document.getElementById('borrarTodosBtn');
+    if (borrarTodosBtn) {
+        borrarTodosBtn.addEventListener('click', () => {
+            if (confirm('¿Estás seguro de que quieres borrar TODOS tus registros de insomnio guardados localmente? Esta acción no se puede deshacer.')) {
+                try {
+                    localStorage.removeItem('insomniaRegistros');
+                    localStorage.removeItem('userName');
+                    alert('Datos borrados. Recarga la página.');
+                    window.location.reload();
+                } catch (e) {
+                    alert('Error al borrar los datos: ' + e.message);
+                }
+            }
+        });
+    }
 
     // Initialize the app
     renderRegistros();

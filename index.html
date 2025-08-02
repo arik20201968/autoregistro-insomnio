@@ -12,14 +12,14 @@
         integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <!-- Enlaces a archivos separados -->
-    <link rel="stylesheet" href="css/styles.css?v=1.0">
+    <!-- Enlaces a archivos separados refactorizados -->
+    <link rel="stylesheet" href="css/styles-refactored.css?v=2.1">
 </head>
 
 <body>
     <div class="container">
-        <header>
-            <h1>Autorregistro de Insomnio</h1>
+        <header class="header">
+            <h1 class="header__title">Autorregistro de Insomnio</h1>
             <button class="theme-switcher" id="themeSwitcher" title="Cambiar tema"
                 aria-label="Cambiar entre tema claro y oscuro">🌙</button>
         </header>
@@ -29,7 +29,7 @@
                 aria-controls="recomendacionesContent">Mostrar/Ocultar Recomendaciones</button>
             <div class="recommendations-content" id="recomendacionesContent" aria-hidden="true">
                 <!-- Contenido de recomendaciones (igual que antes) -->
-                <h2>Recomendaciones Propuestas</h2>
+                <h2 class="card__title">Recomendaciones Propuestas</h2>
                 <h3>Hábitos Ambientales:</h3>
                 <p><strong>Ambiente de sueño:</strong> un lugar cómodo, oscuro, silencioso y fresco son reguladores
                     poderosos del ciclo sueño-vigilia.</p>
@@ -62,7 +62,7 @@
         </div>
 
         <form id="insomniaForm" class="card">
-            <h2>Registro Diario</h2>
+            <h2 class="card__title">Registro Diario</h2>
             <input type="hidden" id="editingRegistroId" name="editingRegistroId">
             <!-- Campos del formulario (iguales que antes) -->
             <div class="form-group">
@@ -96,11 +96,12 @@
             </div>
             <div class="form-group">
                 <label for="actividadesCama">Actividades en la Cama (antes de dormir o al intentar dormir):</label>
-                <textarea id="actividadesCama" name="actividadesCama"></textarea>
+                <textarea id="actividadesCama" name="actividadesCama" class="form-group__textarea"></textarea>
             </div>
             <div class="form-group">
                 <label for="pensamientosEmocionesNoDormir">Pensamientos/Emociones al No Dormir:</label>
-                <textarea id="pensamientosEmocionesNoDormir" name="pensamientosEmocionesNoDormir"></textarea>
+                <textarea id="pensamientosEmocionesNoDormir" name="pensamientosEmocionesNoDormir"
+                    class="form-group__textarea"></textarea>
             </div>
             <div class="form-group checkbox-group">
                 <input type="checkbox" id="meLevanteCama" name="meLevanteCama"><label for="meLevanteCama">¿Me
@@ -113,7 +114,7 @@
             </div>
             <div class="form-group">
                 <label for="actividadSalirCama">Actividad Realizada al Salir de la Cama:</label>
-                <textarea id="actividadSalirCama" name="actividadSalirCama"></textarea>
+                <textarea id="actividadSalirCama" name="actividadSalirCama" class="form-group__textarea"></textarea>
             </div>
             <div class="form-group">
                 <label for="horaRegresarCama">Hora de Regresar a la Cama (cuando sentiste sueño):</label>
@@ -137,7 +138,8 @@
             <div class="form-group">
                 <label for="intervencionesUtilizadas">Intervenciones Utilizadas (ej. técnicas de relajación,
                     etc.):</label>
-                <textarea id="intervencionesUtilizadas" name="intervencionesUtilizadas"></textarea>
+                <textarea id="intervencionesUtilizadas" name="intervencionesUtilizadas"
+                    class="form-group__textarea"></textarea>
             </div>
             <div class="form-group">
                 <label for="efectividadIntervencion">Efectividad de la Intervención (1=nada efectivo, 5=muy
@@ -147,12 +149,13 @@
             </div>
             <div class="form-group">
                 <label for="notasAdicionales">Notas Adicionales:</label>
-                <textarea id="notasAdicionales" name="notasAdicionales"></textarea>
+                <textarea id="notasAdicionales" name="notasAdicionales" class="form-group__textarea"></textarea>
             </div>
 
             <div class="form-actions">
-                <button type="submit" id="submitBtn" aria-describedby="submitHelp">Guardar Registro</button>
-                <button type="button" id="clearFormBtn" class="button secondary"
+                <button type="submit" id="submitBtn" class="button" aria-describedby="submitHelp">Guardar
+                    Registro</button>
+                <button type="button" id="clearFormBtn" class="button button--secondary"
                     aria-label="Limpiar todos los campos del formulario">Limpiar Formulario</button>
                 <span id="submitHelp" class="sr-only">Guarda el registro actual o actualiza uno existente si está en
                     modo edición</span>
@@ -160,44 +163,43 @@
         </form>
 
         <div class="card">
-            <h2>Registros Guardados</h2>
-            <div id="registrosGuardadosContainer">
-                <p>Aún no hay registros guardados.</p>
-            </div>
-            <button id="exportarTodosConPreviewBtn" class="button" style="margin-top: 20px; display: none;"
-                aria-label="Exportar todos los registros a PDF con previsualización">Exportar Todos a PDF (con
-                Previa)</button>
-
-            <!-- La solución de borrado: un párrafo con un botón pequeño -->
-            <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-color);">
-                Si encuentras problemas con fechas incorrectas o quieres empezar de nuevo, puedes
-                <button class="button danger small"
-                    onclick="if(confirm('¿Estás seguro de que quieres borrar TODOS tus registros de insomnio guardados localmente? Esta acción no se puede deshacer.')){ try { localStorage.removeItem('insomniaRegistros'); localStorage.removeItem('userName'); alert('Datos borrados. Recarga la página.'); window.location.reload(); } catch(e) { alert('Error al borrar los datos: ' + e.message); } }"
-                    aria-label="Borrar todos los datos guardados permanentemente">Borrar todos los datos
-                    guardados</button>.
-            </p>
+            <h2 class="card__title">Registros Guardados</h2>
+            <div id="registrosGuardadosContainer" class="registros-container"></div>
+            <p>Aún no hay registros guardados.</p>
         </div>
+        <button id="exportarTodosConPreviewBtn" class="button" style="margin-top: 20px; display: none;"
+            aria-label="Exportar todos los registros a PDF con previsualización">Exportar Todos a PDF (con
+            Previa)</button>
+
+        <!-- La solución de borrado: un párrafo con un botón pequeño -->
+        <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-color);">
+            Si encuentras problemas con fechas incorrectas o quieres empezar de nuevo, puedes
+            <button id="borrarTodosBtn" class="button button--danger button--small"
+                aria-label="Borrar todos los datos guardados permanentemente">Borrar todos los datos
+                guardados</button>.
+        </p>
+    </div>
     </div>
 
     <!-- PDF Preview Modal -->
     <div id="pdfPreviewModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Previsualización PDF</h2>
-                <span class="close-button" id="closePreviewModalBtn">×</span>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">Previsualización PDF</h2>
+                <button class="modal__close" id="closePreviewModalBtn" aria-label="Cerrar modal">×</button>
             </div>
-            <div id="pdfPreviewArea">
+            <div id="pdfPreviewArea" class="modal__body">
                 <!-- Content will be injected here -->
             </div>
-            <div class="modal-footer">
+            <div class="modal__footer">
                 <button id="downloadPdfActualBtn" class="button">Descargar PDF Definitivo</button>
-                <button id="closePreviewModalFooterBtn" class="button secondary">Cerrar</button>
+                <button id="closePreviewModalFooterBtn" class="button button--secondary">Cerrar</button>
             </div>
         </div>
     </div>
 
-    <!-- Enlace al archivo JavaScript -->
-    <script src="js/app.js?v=1.1"></script>
+    <!-- Enlace al archivo JavaScript refactorizado -->
+    <script src="js/app-refactored.js?v=2.3"></script>
 </body>
 
 </html>

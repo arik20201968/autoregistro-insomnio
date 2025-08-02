@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Textareas Size</title>
+    <link rel="stylesheet" href="css/styles-refactored.css?v=2.1">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2 class="card__title">Test de Tamaño de Textareas</h2>
+            
+            <div class="form-group">
+                <label for="test1" class="form-group__label">Textarea Normal:</label>
+                <textarea id="test1" name="test1" class="form-group__textarea" placeholder="Esta es una textarea normal con min-height: 140px"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="actividadesCama" class="form-group__label">Actividades en la Cama (ID específico):</label>
+                <textarea id="actividadesCama" name="actividadesCama" class="form-group__textarea" placeholder="Esta textarea tiene ID específico con min-height: 180px y más padding"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="pensamientosEmocionesNoDormir" class="form-group__label">Pensamientos/Emociones (ID específico):</label>
+                <textarea id="pensamientosEmocionesNoDormir" name="pensamientosEmocionesNoDormir" class="form-group__textarea" placeholder="Esta textarea también tiene ID específico con min-height: 180px"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="notasAdicionales" class="form-group__label">Notas Adicionales (ID específico):</label>
+                <textarea id="notasAdicionales" name="notasAdicionales" class="form-group__textarea" placeholder="Aquí puedes escribir notas extensas. Esta textarea debería ser más grande y cómoda para escribir mucho texto."></textarea>
+            </div>
+
+            <p><strong>Comparación:</strong></p>
+            <ul>
+                <li>Textarea normal: 140px de altura mínima</li>
+                <li>Textareas específicas: 180px de altura mínima</li>
+                <li>Padding aumentado para mayor comodidad</li>
+                <li>Line-height mejorado para mejor legibilidad</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
