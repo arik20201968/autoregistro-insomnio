@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorregistro de Control de Estímulos para el Insomnio - BACKUP</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Autorregistro de Insomnio - BACKUP FUNCIONANDO</h1>
+            <button class="theme-switcher" id="themeSwitcher" title="Cambiar tema">🌙</button>
+        </header>
+
+        <div class="card">
+            <button class="recommendations-toggle button" id="toggleRecomendaciones">Mostrar/Ocultar Recomendaciones</button>
+            <div class="recommendations-content" id="recomendacionesContent">
+                <h2>Recomendaciones Propuestas</h2>
+                <p>Si ves este contenido expandido, el toggle funciona correctamente.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Test de Funcionalidades</h2>
+            <button id="testPdfBtn" class="button">Test PDF Export</button>
+            <div id="testResults"></div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🧪 BACKUP: Script cargado');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 BACKUP: DOM cargado');
+            
+            // Theme switcher
+            const themeSwitcher = document.getElementById('themeSwitcher');
+            if (themeSwitcher) {
+                const currentTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                themeSwitcher.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+                themeSwitcher.addEventListener('click', () => {
+                    let theme = document.documentElement.getAttribute('data-theme');
+                    if (theme === 'light') {
+                        theme = 'dark';
+                        themeSwitcher.textContent = '☀️';
+                    } else {
+                        theme = 'light';
+                        themeSwitcher.textContent = '🌙';
+                    }
+                    document.documentElement.setAttribute('data-theme', theme);
+                    localStorage.setItem('theme', theme);
+                    console.log('🎨 Tema cambiado a:', theme);
+                });
+            }
+
+            // Recommendations toggle
+            const toggleBtn = document.getElementById('toggleRecomendaciones');
+            const content = document.getElementById('recomendacionesContent');
+            if (toggleBtn && content) {
+                toggleBtn.addEventListener('click', () => {
+                    content.classList.toggle('open');
+                    console.log('📋 Recomendaciones toggled');
+                });
+            }
+
+            // PDF test
+            const testBtn = document.getElementById('testPdfBtn');
+            const results = document.getElementById('testResults');
+            if (testBtn && results) {
+                testBtn.addEventListener('click', () => {
+                    results.innerHTML = '<h3>Test Results:</h3>';
+                    
+                    if (typeof html2canvas !== 'undefined') {
+                        results.innerHTML += '<p>✅ html2canvas: CARGADO</p>';
+                    } else {
+                        results.innerHTML += '<p>❌ html2canvas: NO CARGADO</p>';
+                    }
+                    
+                    if (typeof window.jspdf !== 'undefined') {
+                        results.innerHTML += '<p>✅ jsPDF: CARGADO</p>';
+                    } else {
+                        results.innerHTML += '<p>❌ jsPDF: NO CARGADO</p>';
+                    }
+                    
+                    results.innerHTML += '<p>🎨 Theme switcher: ' + (themeSwitcher ? 'FUNCIONA' : 'NO FUNCIONA') + '</p>';
+                    results.innerHTML += '<p>📋 Toggle: ' + (toggleBtn ? 'FUNCIONA' : 'NO FUNCIONA') + '</p>';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

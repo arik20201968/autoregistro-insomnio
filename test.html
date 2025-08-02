@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Autorregistro de Insomnio</title>
+    <link rel="stylesheet" href="css/styles.css?v=1.0">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Test - Autorregistro de Insomnio</h1>
+            <button class="theme-switcher" id="themeSwitcher" title="Cambiar tema">🌙</button>
+        </header>
+
+        <div class="card">
+            <button class="recommendations-toggle button" id="toggleRecomendaciones">Test Recomendaciones</button>
+            <div class="recommendations-content" id="recomendacionesContent">
+                <h2>Contenido de prueba</h2>
+                <p>Si ves esto, el toggle funciona correctamente.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Test de funcionalidades</h2>
+            <button id="testBtn" class="button">Test PDF</button>
+            <div id="testResult"></div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🧪 Archivo de test cargado');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 DOM cargado en test');
+            
+            // Test theme switcher
+            const themeSwitcher = document.getElementById('themeSwitcher');
+            console.log('🎨 Theme switcher:', themeSwitcher);
+            
+            if (themeSwitcher) {
+                themeSwitcher.addEventListener('click', () => {
+                    console.log('🎨 Theme switcher funciona!');
+                    let theme = document.documentElement.getAttribute('data-theme') || 'light';
+                    if (theme === 'light') {
+                        theme = 'dark';
+                        themeSwitcher.textContent = '☀️';
+                    } else {
+                        theme = 'light';
+                        themeSwitcher.textContent = '🌙';
+                    }
+                    document.documentElement.setAttribute('data-theme', theme);
+                    document.getElementById('testResult').innerHTML += '<p>✅ Theme switcher funciona</p>';
+                });
+            }
+            
+            // Test recommendations toggle
+            const toggleBtn = document.getElementById('toggleRecomendaciones');
+            const content = document.getElementById('recomendacionesContent');
+            console.log('📋 Toggle button:', toggleBtn);
+            console.log('📋 Content:', content);
+            
+            if (toggleBtn && content) {
+                toggleBtn.addEventListener('click', () => {
+                    console.log('📋 Toggle funciona!');
+                    content.classList.toggle('open');
+                    document.getElementById('testResult').innerHTML += '<p>✅ Recommendations toggle funciona</p>';
+                });
+            }
+            
+            // Test PDF libraries
+            const testBtn = document.getElementById('testBtn');
+            if (testBtn) {
+                testBtn.addEventListener('click', () => {
+                    const result = document.getElementById('testResult');
+                    if (typeof html2canvas !== 'undefined') {
+                        result.innerHTML += '<p>✅ html2canvas cargado</p>';
+                    } else {
+                        result.innerHTML += '<p>❌ html2canvas NO cargado</p>';
+                    }
+                    
+                    if (typeof window.jspdf !== 'undefined') {
+                        result.innerHTML += '<p>✅ jsPDF cargado</p>';
+                    } else {
+                        result.innerHTML += '<p>❌ jsPDF NO cargado</p>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

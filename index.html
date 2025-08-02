@@ -1,417 +1,63 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autorregistro de Control de Estímulos para el Insomnio</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <style>
-        :root {
-            --bg-color-light: #f4f7f9;
-            --text-color-light: #333;
-            --card-bg-light: #ffffff;
-            --border-color-light: #e0e0e0;
-            --primary-color-light: #007bff;
-            --primary-hover-light: #0056b3;
-            --input-bg-light: #fff;
-            --input-border-light: #ccc;
-            --button-text-light: #fff;
-            --secondary-color-light: #6c757d;
-            --secondary-hover-light: #5a6268;
-
-            --bg-color-dark: #1a1a1a;
-            --text-color-dark: #f0f0f0;
-            --card-bg-dark: #2c2c2c;
-            --border-color-dark: #444;
-            --primary-color-dark: #00a1ff;
-            --primary-hover-dark: #007acc;
-            --input-bg-dark: #333;
-            --input-border-dark: #555;
-            --button-text-dark: #1a1a1a; /* Dark text for light primary button in dark mode */
-            --secondary-color-dark: #5a5a5a;
-            --secondary-hover-dark: #484848;
-        }
-
-        [data-theme="light"] {
-            --bg-color: var(--bg-color-light);
-            --text-color: var(--text-color-light);
-            --card-bg: var(--card-bg-light);
-            --border-color: var(--border-color-light);
-            --primary-color: var(--primary-color-light);
-            --primary-hover: var(--primary-hover-light);
-            --input-bg: var(--input-bg-light);
-            --input-border: var(--input-border-light);
-            --button-text-color: var(--button-text-light);
-            --secondary-color: var(--secondary-color-light);
-            --secondary-hover: var(--secondary-hover-light);
-            --button-text-color-primary: var(--button-text-light);
-        }
-
-        [data-theme="dark"] {
-            --bg-color: var(--bg-color-dark);
-            --text-color: var(--text-color-dark);
-            --card-bg: var(--card-bg-dark);
-            --border-color: var(--border-color-dark);
-            --primary-color: var(--primary-color-dark);
-            --primary-hover: var(--primary-hover-dark);
-            --input-bg: var(--input-bg-dark);
-            --input-border: var(--input-border-dark);
-            --button-text-color: var(--text-color-dark); /* General button text color */
-            --secondary-color: var(--secondary-color-dark);
-            --secondary-hover: var(--secondary-hover-dark);
-            --button-text-color-primary: var(--button-text-dark); /* Specific for primary buttons */
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s ease, color 0.3s ease;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        header h1 {
-            font-size: 1.8em;
-            color: var(--primary-color);
-        }
-        
-        .theme-switcher {
-            background: none;
-            border: 1px solid var(--primary-color);
-            color: var(--primary-color);
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1.2em;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .theme-switcher:hover {
-            background-color: var(--primary-color);
-            color: var(--button-text-color-primary);
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: background-color 0.3s, border-color 0.3s;
-        }
-        .card h2, .card h3 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
-        .card h3 {
-            font-size: 1.1em;
-            margin-top: 20px;
-        }
-        .card p, .card ul {
-            margin-bottom: 10px;
-        }
-        .card ul {
-            list-style-position: inside;
-            padding-left: 5px;
-        }
-        .card li {
-            margin-bottom: 5px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        .form-group input[type="text"],
-        .form-group input[type="date"],
-        .form-group input[type="time"],
-        .form-group input[type="number"],
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--input-border);
-            border-radius: 5px;
-            background-color: var(--input-bg);
-            color: var(--text-color);
-            font-size: 1em;
-            transition: border-color 0.3s, background-color 0.3s;
-        }
-        .form-group textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-        .form-group input[type="checkbox"] {
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-        .checkbox-group label {
-            font-weight: normal;
-        }
-
-        button, .button {
-            background-color: var(--primary-color);
-            color: var(--button-text-color-primary);
-            border: none;
-            padding: 10px 15px; /* Adjusted padding */
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.95em; /* Adjusted font size */
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-            margin-right: 8px; /* Adjusted margin */
-            margin-bottom: 8px; /* Added for better stacking on mobile */
-        }
-        button:hover, .button:hover {
-            background-color: var(--primary-hover);
-        }
-        button.secondary, .button.secondary {
-            background-color: var(--secondary-color);
-            color: var(--button-text-color-primary); /* ensure contrast */
-        }
-        button.secondary:hover, .button.secondary:hover {
-            background-color: var(--secondary-hover);
-        }
-        button.danger, .button.danger {
-            background-color: #dc3545;
-            color: white;
-        }
-        button.danger:hover, .button.danger:focus {
-            background-color: #c82333;
-        }
-        /* Style for the utility delete button */
-        button.danger.small {
-            padding: 6px 10px;
-            font-size: 0.8em;
-            margin: 0; /* Remove extra margin if it breaks flow */
-            vertical-align: middle; /* Align with text */
-            margin-left: 5px; /* Add some space from text */
-        }
-        
-        .form-actions {
-            display: flex;
-            flex-wrap: wrap; /* Allow buttons to wrap on small screens */
-        }
-
-        .recommendations-toggle {
-            margin-bottom: 20px;
-        }
-        .recommendations-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-out;
-        }
-        .recommendations-content.open {
-            max-height: 2000px; 
-            transition: max-height 0.7s ease-in;
-        }
-
-        #registrosGuardadosContainer .registro-item {
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            background-color: var(--card-bg);
-        }
-        #registrosGuardadosContainer .registro-item-header {
-            margin-bottom: 10px;
-        }
-         #registrosGuardadosContainer .registro-item-header h4 {
-            margin-bottom: 5px;
-        }
-        #registrosGuardadosContainer .registro-item-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px; /* Spacing between buttons */
-        }
-        #registrosGuardadosContainer .registro-item-actions .delete-registro {
-            margin-left: auto; /* Pushes delete button to the right */
-        }
-
-
-        /* PDF Preview Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.5);
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-content {
-            background-color: var(--card-bg);
-            margin: auto;
-            padding: 20px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            width: 90%;
-            max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 15px;
-        }
-        .modal-header h2 {
-            margin: 0;
-            color: var(--primary-color);
-        }
-        .close-button {
-            color: var(--text-color);
-            font-size: 28px;
-            font-weight: bold;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-        .close-button:hover,
-        .close-button:focus {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        #pdfPreviewArea {
-            border: 1px dashed var(--border-color);
-            padding: 10px;
-            margin-bottom: 15px;
-            max-height: 60vh;
-            overflow-y: auto;
-            background-color: var(--bg-color); /* Match body background */
-        }
-        #pdfPreviewArea img { /* If previewing as image */
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-        .modal-footer {
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
-            text-align: right;
-        }
-        
-        .pdf-export-content { /* For direct HTML preview and PDF generation */
-            font-family: Arial, sans-serif;
-            color: #000000;
-            background-color: #ffffff;
-            padding: 20px;
-            /* width: 750px; Set dynamically or on tempDiv */
-        }
-        .pdf-export-content h1, .pdf-export-content h2, .pdf-export-content h3 {
-            color: #000000;
-            margin-bottom: 10px;
-        }
-        .pdf-export-content p, .pdf-export-content li {
-            margin-bottom: 5px;
-            word-wrap: break-word;
-        }
-        .pdf-export-content .label {
-            font-weight: bold;
-        }
-
-
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-            .container {
-                padding: 10px;
-            }
-            header h1 {
-                font-size: 1.5em;
-            }
-            .theme-switcher {
-                padding: 6px 10px;
-                font-size: 1em;
-            }
-            button, .button { /* Make all buttons stack nicely */
-                width: auto; /* Allow natural width */
-                /* margin-bottom: 10px; (already handled by gap or individual margins) */
-            }
-            .form-actions button {
-                 flex-grow: 1; /* Allow form buttons to fill space if desired */
-            }
-             #registrosGuardadosContainer .registro-item-actions {
-                flex-direction: column; /* Stack buttons vertically on small screens */
-                align-items: flex-start;
-            }
-            #registrosGuardadosContainer .registro-item-actions .delete-registro {
-                margin-left: 0; /* Reset margin for stacked layout */
-                margin-top: 8px; /* Add some space if stacked */
-                width: 100%; /* Make delete button full width when stacked */
-            }
-            .modal-content {
-                width: 95%;
-                padding: 15px;
-            }
-        }
-
-    </style>
+    <!-- Enlaces a archivos separados -->
+    <link rel="stylesheet" href="css/styles.css?v=1.0">
 </head>
+
 <body>
     <div class="container">
         <header>
             <h1>Autorregistro de Insomnio</h1>
-            <button class="theme-switcher" id="themeSwitcher" title="Cambiar tema">🌙</button>
+            <button class="theme-switcher" id="themeSwitcher" title="Cambiar tema"
+                aria-label="Cambiar entre tema claro y oscuro">🌙</button>
         </header>
 
         <div class="card">
-            <button class="recommendations-toggle button" id="toggleRecomendaciones">Mostrar/Ocultar Recomendaciones</button>
-            <div class="recommendations-content" id="recomendacionesContent">
+            <button class="recommendations-toggle button" id="toggleRecomendaciones" aria-expanded="false"
+                aria-controls="recomendacionesContent">Mostrar/Ocultar Recomendaciones</button>
+            <div class="recommendations-content" id="recomendacionesContent" aria-hidden="true">
                 <!-- Contenido de recomendaciones (igual que antes) -->
                 <h2>Recomendaciones Propuestas</h2>
                 <h3>Hábitos Ambientales:</h3>
-                <p><strong>Ambiente de sueño:</strong> un lugar cómodo, oscuro, silencioso y fresco son reguladores poderosos del ciclo sueño-vigilia.</p>
-                <p><strong>Uso del dormitorio:</strong> El dormitorio debe asociarse exclusivamente con el sueño y la actividad sexual, evitando actividades como ver televisión, trabajar o discutir.</p>
+                <p><strong>Ambiente de sueño:</strong> un lugar cómodo, oscuro, silencioso y fresco son reguladores
+                    poderosos del ciclo sueño-vigilia.</p>
+                <p><strong>Uso del dormitorio:</strong> El dormitorio debe asociarse exclusivamente con el sueño y
+                    la
+                    actividad sexual, evitando actividades como ver televisión, trabajar o discutir.</p>
                 <h3>Hábitos Conductuales:</h3>
-                <p><strong>Regularidad:</strong> Mantener horarios de sueño y vigilia consistentes, incluso los fines de semana, ayuda a regular el reloj biológico (ritmo circadiano).</p>
-                <p><strong>Evitar estimulantes:</strong> Limitar el consumo de cafeína, nicotina y alcohol, especialmente antes de acostarse, ya que pueden fragmentar el sueño o retrasar su inicio.</p>
-                <p><strong>Ejercicio:</strong> La actividad física regular es beneficiosa, pero debe evitarse cerca de la hora de dormir debido a su efecto estimulante.</p>
+                <p><strong>Regularidad:</strong> Mantener horarios de sueño y vigilia consistentes, incluso los
+                    fines de
+                    semana, ayuda a regular el reloj biológico (ritmo circadiano).</p>
+                <p><strong>Evitar estimulantes:</strong> Limitar el consumo de cafeína, nicotina y alcohol,
+                    especialmente antes de acostarse, ya que pueden fragmentar el sueño o retrasar su inicio.</p>
+                <p><strong>Ejercicio:</strong> La actividad física regular es beneficiosa, pero debe evitarse cerca
+                    de
+                    la hora de dormir debido a su efecto estimulante.</p>
                 <p><strong>Ingesta de alimentos:</strong> Evitar comidas pesadas o copiosas antes de acostarse.</p>
-                <p><strong>Exposición a la luz:</strong> Limitar la exposición a la luz azul de pantallas (celulares, tablets, computadoras) antes de dormir, ya que suprime la producción de melatonina, la hormona del sueño.</p>
+                <p><strong>Exposición a la luz:</strong> Limitar la exposición a la luz azul de pantallas
+                    (celulares,
+                    tablets, computadoras) antes de dormir, ya que suprime la producción de melatonina, la hormona
+                    del
+                    sueño.</p>
                 <h3>Hábitos Cognitivos/Psicológicos:</h3>
-                <p><strong>Manejo del estrés y la preocupación:</strong> Técnicas de relajación, meditación o mindfulness pueden ayudar a calmar la mente antes de dormir.</p>
-                <p><strong>Tiempo en cama:</strong> Si no puedes dormir, es mejor levantarse de la cama y realizar una actividad relajante hasta que aparezca el deseo de dormir, para evitar asociar la cama con el insomnio.</p>
+                <p><strong>Manejo del estrés y la preocupación:</strong> Técnicas de relajación, meditación o
+                    mindfulness pueden ayudar a calmar la mente antes de dormir.</p>
+                <p><strong>Tiempo en cama:</strong> Si no puedes dormir, es mejor levantarse de la cama y realizar
+                    una
+                    actividad relajante hasta que aparezca el deseo de dormir, para evitar asociar la cama con el
+                    insomnio.</p>
             </div>
         </div>
 
@@ -432,11 +78,16 @@
 
             <h3>Actividades previas: evitaste actividades como:</h3>
             <div class="form-group checkbox-group">
-                <input type="checkbox" id="evitarEstimulantes" name="evitarEstimulantes"><label for="evitarEstimulantes">Estimulantes.</label><br>
-                <input type="checkbox" id="evitarEjercicioIntenso" name="evitarEjercicioIntenso"><label for="evitarEjercicioIntenso">Ejercicio intenso.</label><br>
-                <input type="checkbox" id="evitarAlimentosAbundantes" name="evitarAlimentosAbundantes"><label for="evitarAlimentosAbundantes">Ingesta de alimentos abundantes.</label><br>
-                <input type="checkbox" id="evitarExposicionLuz" name="evitarExposicionLuz"><label for="evitarExposicionLuz">Exposición a la luz azul.</label><br>
-                <input type="checkbox" id="evitarEstresPreocupacion" name="evitarEstresPreocupacion"><label for="evitarEstresPreocupacion">Estrés y preocupación excesiva.</label>
+                <input type="checkbox" id="evitarEstimulantes" name="evitarEstimulantes"><label
+                    for="evitarEstimulantes">Estimulantes.</label><br>
+                <input type="checkbox" id="evitarEjercicioIntenso" name="evitarEjercicioIntenso"><label
+                    for="evitarEjercicioIntenso">Ejercicio intenso.</label><br>
+                <input type="checkbox" id="evitarAlimentosAbundantes" name="evitarAlimentosAbundantes"><label
+                    for="evitarAlimentosAbundantes">Ingesta de alimentos abundantes.</label><br>
+                <input type="checkbox" id="evitarExposicionLuz" name="evitarExposicionLuz"><label
+                    for="evitarExposicionLuz">Exposición a la luz azul.</label><br>
+                <input type="checkbox" id="evitarEstresPreocupacion" name="evitarEstresPreocupacion"><label
+                    for="evitarEstresPreocupacion">Estrés y preocupación excesiva.</label>
             </div>
 
             <div class="form-group">
@@ -452,7 +103,9 @@
                 <textarea id="pensamientosEmocionesNoDormir" name="pensamientosEmocionesNoDormir"></textarea>
             </div>
             <div class="form-group checkbox-group">
-                <input type="checkbox" id="meLevanteCama" name="meLevanteCama"><label for="meLevanteCama">¿Me Levanté de la cama?</label>
+                <input type="checkbox" id="meLevanteCama" name="meLevanteCama"><label for="meLevanteCama">¿Me
+                    Levanté de
+                    la cama?</label>
             </div>
             <div class="form-group">
                 <label for="horaSalirCama">Hora de Salir de la Cama (si te levantaste):</label>
@@ -466,8 +119,9 @@
                 <label for="horaRegresarCama">Hora de Regresar a la Cama (cuando sentiste sueño):</label>
                 <input type="time" id="horaRegresarCama" name="horaRegresarCama">
             </div>
-             <div class="form-group">
-                <label for="horaDormirFinalmente">Hora de Dormir (aproximada, si aplica después de regresar):</label>
+            <div class="form-group">
+                <label for="horaDormirFinalmente">Hora de Dormir (aproximada, si aplica después de
+                    regresar):</label>
                 <input type="time" id="horaDormirFinalmente" name="horaDormirFinalmente">
             </div>
             <div class="form-group">
@@ -478,15 +132,18 @@
                 <label for="calidadSueno">Calidad del Sueño (1-5, 5=muy bueno):</label>
                 <input type="number" id="calidadSueno" name="calidadSueno" min="1" max="5" step="1">
             </div>
-            
+
             <h3>Retroalimentación (Opcional)</h3>
-             <div class="form-group">
-                <label for="intervencionesUtilizadas">Intervenciones Utilizadas (ej. técnicas de relajación, etc.):</label>
+            <div class="form-group">
+                <label for="intervencionesUtilizadas">Intervenciones Utilizadas (ej. técnicas de relajación,
+                    etc.):</label>
                 <textarea id="intervencionesUtilizadas" name="intervencionesUtilizadas"></textarea>
             </div>
-             <div class="form-group">
-                <label for="efectividadIntervencion">Efectividad de la Intervención (1=nada efectivo, 5=muy efectivo):</label>
-                <input type="number" id="efectividadIntervencion" name="efectividadIntervencion" min="1" max="5" step="1">
+            <div class="form-group">
+                <label for="efectividadIntervencion">Efectividad de la Intervención (1=nada efectivo, 5=muy
+                    efectivo):</label>
+                <input type="number" id="efectividadIntervencion" name="efectividadIntervencion" min="1" max="5"
+                    step="1">
             </div>
             <div class="form-group">
                 <label for="notasAdicionales">Notas Adicionales:</label>
@@ -494,8 +151,11 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" id="submitBtn">Guardar Registro</button>
-                <button type="button" id="clearFormBtn" class="button secondary">Limpiar Formulario</button>
+                <button type="submit" id="submitBtn" aria-describedby="submitHelp">Guardar Registro</button>
+                <button type="button" id="clearFormBtn" class="button secondary"
+                    aria-label="Limpiar todos los campos del formulario">Limpiar Formulario</button>
+                <span id="submitHelp" class="sr-only">Guarda el registro actual o actualiza uno existente si está en
+                    modo edición</span>
             </div>
         </form>
 
@@ -504,12 +164,17 @@
             <div id="registrosGuardadosContainer">
                 <p>Aún no hay registros guardados.</p>
             </div>
-            <button id="exportarTodosConPreviewBtn" class="button" style="margin-top: 20px; display: none;">Exportar Todos a PDF (con Previa)</button>
-            
+            <button id="exportarTodosConPreviewBtn" class="button" style="margin-top: 20px; display: none;"
+                aria-label="Exportar todos los registros a PDF con previsualización">Exportar Todos a PDF (con
+                Previa)</button>
+
             <!-- La solución de borrado: un párrafo con un botón pequeño -->
             <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-color);">
                 Si encuentras problemas con fechas incorrectas o quieres empezar de nuevo, puedes
-                <button class="button danger small" onclick="if(confirm('¿Estás seguro de que quieres borrar TODOS tus registros de insomnio guardados localmente? Esta acción no se puede deshacer.')){ localStorage.removeItem('insomniaRegistros'); localStorage.removeItem('userName'); alert('Datos borrados. Recarga la página.'); window.location.reload(); }">Borrar todos los datos guardados</button>.
+                <button class="button danger small"
+                    onclick="if(confirm('¿Estás seguro de que quieres borrar TODOS tus registros de insomnio guardados localmente? Esta acción no se puede deshacer.')){ try { localStorage.removeItem('insomniaRegistros'); localStorage.removeItem('userName'); alert('Datos borrados. Recarga la página.'); window.location.reload(); } catch(e) { alert('Error al borrar los datos: ' + e.message); } }"
+                    aria-label="Borrar todos los datos guardados permanentemente">Borrar todos los datos
+                    guardados</button>.
             </p>
         </div>
     </div>
@@ -531,363 +196,8 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const themeSwitcher = document.getElementById('themeSwitcher');
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            themeSwitcher.textContent = currentTheme === 'light' ? '🌙' : '☀️';
-
-            themeSwitcher.addEventListener('click', () => {
-                let theme = document.documentElement.getAttribute('data-theme');
-                if (theme === 'light') {
-                    theme = 'dark';
-                    themeSwitcher.textContent = '☀️';
-                } else {
-                    theme = 'light';
-                    themeSwitcher.textContent = '🌙';
-                }
-                document.documentElement.setAttribute('data-theme', theme);
-                localStorage.setItem('theme', theme);
-            });
-
-            const toggleRecomendacionesBtn = document.getElementById('toggleRecomendaciones');
-            const recomendacionesContent = document.getElementById('recomendacionesContent');
-            toggleRecomendacionesBtn.addEventListener('click', () => {
-                recomendacionesContent.classList.toggle('open');
-            });
-
-            const insomniaForm = document.getElementById('insomniaForm');
-            const submitBtn = document.getElementById('submitBtn');
-            const clearFormBtn = document.getElementById('clearFormBtn');
-            const editingRegistroIdInput = document.getElementById('editingRegistroId');
-            const registrosGuardadosContainer = document.getElementById('registrosGuardadosContainer');
-            const exportarTodosConPreviewBtn = document.getElementById('exportarTodosConPreviewBtn');
-            
-            const pdfPreviewModal = document.getElementById('pdfPreviewModal');
-            const pdfPreviewArea = document.getElementById('pdfPreviewArea');
-            const closePreviewModalBtn = document.getElementById('closePreviewModalBtn');
-            const closePreviewModalFooterBtn = document.getElementById('closePreviewModalFooterBtn');
-            const downloadPdfActualBtn = document.getElementById('downloadPdfActualBtn');
-
-            let registros = JSON.parse(localStorage.getItem('insomniaRegistros')) || [];
-            let currentRegistroForPdf = null;
-            let allRegistrosForPdf = false;
-
-            const fechaInput = document.getElementById('fecha');
-             if (!fechaInput.value) {
-                const today = new Date().toISOString().split('T')[0];
-                fechaInput.value = today;
-            }
-            
-            const nombreInput = document.getElementById('nombre');
-            const savedName = localStorage.getItem('userName');
-            if (savedName) {
-                nombreInput.value = savedName;
-            }
-            nombreInput.addEventListener('change', (e) => {
-                localStorage.setItem('userName', e.target.value);
-            });
-
-            function resetFormAndEditingState() {
-                insomniaForm.reset();
-                editingRegistroIdInput.value = '';
-                submitBtn.textContent = 'Guardar Registro';
-                const today = new Date().toISOString().split('T')[0];
-                fechaInput.value = today;
-                nombreInput.value = localStorage.getItem('userName') || '';
-                insomniaForm.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            clearFormBtn.addEventListener('click', resetFormAndEditingState);
-
-
-            const renderRegistros = () => {
-                registrosGuardadosContainer.innerHTML = '';
-                if (registros.length === 0) {
-                    registrosGuardadosContainer.innerHTML = '<p>Aún no hay registros guardados.</p>';
-                    exportarTodosConPreviewBtn.style.display = 'none';
-                    return;
-                }
-
-                exportarTodosConPreviewBtn.style.display = 'inline-block';
-                registros.sort((a, b) => new Date(b.fecha) - new Date(a.fecha) || b.id - a.id); 
-
-                registros.forEach((registro) => {
-                    // console.log('Rendering Registro ID:', registro.id, 'Stored Fecha:', registro.fecha); // Debug log
-                    const div = document.createElement('div');
-                    div.classList.add('registro-item');
-                    
-                    const displayDate = new Date(registro.fecha).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-                    // console.log('Rendering Registro ID:', registro.id, 'Display Date:', displayDate); // Debug log
-
-                    div.innerHTML = `
-                        <div class="registro-item-header">
-                            <h4>Registro del ${displayDate} (Nombre: ${registro.nombre || 'N/A'})</h4>
-                            <p><strong>Calidad del sueño:</strong> ${registro.calidadSueno || 'N/A'} / 5</p>
-                        </div>
-                        <div class="registro-item-actions">
-                            <button class="button load-registro" data-id="${registro.id}">Cargar/Editar</button>
-                            <button class="button export-single-preview" data-id="${registro.id}">Previsualizar/Exportar PDF</button>
-                            <button class="button danger delete-registro" data-id="${registro.id}">Eliminar</button>
-                        </div>
-                    `;
-                    registrosGuardadosContainer.appendChild(div);
-                });
-
-                document.querySelectorAll('.load-registro').forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        const registroId = e.target.dataset.id;
-                        const registroACargar = registros.find(r => r.id.toString() === registroId);
-                        if (registroACargar) {
-                            cargarRegistroEnFormulario(registroACargar);
-                        }
-                    });
-                });
-
-                document.querySelectorAll('.export-single-preview').forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        const registroId = e.target.dataset.id;
-                        const registroAExportar = registros.find(r => r.id.toString() === registroId);
-                        if (registroAExportar) {
-                            currentRegistroForPdf = registroAExportar;
-                            allRegistrosForPdf = false;
-                            showPdfPreview([registroAExportar]);
-                        }
-                    });
-                });
-                document.querySelectorAll('.delete-registro').forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        if (confirm('¿Estás seguro de que quieres eliminar este registro?')) {
-                            const registroId = e.target.dataset.id;
-                            registros = registros.filter(r => r.id.toString() !== registroId);
-                            localStorage.setItem('insomniaRegistros', JSON.stringify(registros));
-                            renderRegistros();
-                        }
-                    });
-                });
-            };
-
-            function cargarRegistroEnFormulario(registro) {
-                resetFormAndEditingState();
-                editingRegistroIdInput.value = registro.id;
-                submitBtn.textContent = 'Actualizar Registro';
-
-                for (const key in registro) {
-                    if (insomniaForm.elements[key]) {
-                        const element = insomniaForm.elements[key];
-                        if (element.type === 'checkbox') {
-                            element.checked = registro[key];
-                        } else {
-                            element.value = registro[key];
-                        }
-                    }
-                }
-                insomniaForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-
-            insomniaForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const formData = new FormData(insomniaForm);
-                const currentRegistroData = {};
-                for (let [key, value] of formData.entries()) {
-                    if (insomniaForm.elements[key].type === 'checkbox') {
-                        currentRegistroData[key] = insomniaForm.elements[key].checked;
-                    } else {
-                        currentRegistroData[key] = value;
-                    }
-                }
-                
-                // console.log('Date value from form (currentRegistroData.fecha):', currentRegistroData.fecha); // Debug log
-
-                const editingId = editingRegistroIdInput.value;
-                if (editingId) {
-                    const index = registros.findIndex(r => r.id.toString() === editingId);
-                    if (index > -1) {
-                        registros[index] = { ...registros[index], ...currentRegistroData };
-                        // console.log('Updated record date:', registros[index].fecha); // Debug log
-                    }
-                    alert('Registro actualizado exitosamente!');
-                } else {
-                    currentRegistroData.id = Date.now();
-                    registros.push(currentRegistroData);
-                    // console.log('New record date:', currentRegistroData.fecha); // Debug log
-                    alert('Registro guardado exitosamente!');
-                }
-                
-                localStorage.setItem('insomniaRegistros', JSON.stringify(registros));
-                localStorage.setItem('userName', currentRegistroData.nombre); 
-                renderRegistros();
-                resetFormAndEditingState();
-            });
-            
-            function formatTimeToAMPM(timeString) {
-                if (!timeString) return 'N/A';
-                const [hours, minutes] = timeString.split(':');
-                let h = parseInt(hours, 10);
-                const m = parseInt(minutes, 10);
-                if (isNaN(h) || isNaN(m)) return 'N/A';
-                const ampm = h >= 12 ? 'PM' : 'AM';
-                h = h % 12 || 12; 
-                return `${h}:${m < 10 ? '0' : ''}${m} ${ampm}`;
-            }
-
-            function getRegistroAsHTML(registro) {
-                // console.log('PDF export - Registro Fecha:', registro.fecha); // Debug log
-                const boolToStr = (val) => val ? 'Sí' : 'No';
-                
-                const dateObj = new Date(registro.fecha);
-                const displayDate = dateObj.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-
-                return `
-                    <div class="pdf-export-content" style="margin-bottom: 20px; page-break-after: always; padding: 20px; border: 1px solid #eee; background-color: #fff; color: #000;">
-                        <h1 style="color: #000; font-size: 1.5em; margin-bottom: 15px; text-align: center;">Autorregistro de Control de Estímulos para el Insomnio</h1>
-                        <p style="margin-bottom: 5px;"><span class="label">Nombre:</span> ${registro.nombre || 'N/A'}</p>
-                        <p style="margin-bottom: 15px;"><span class="label">Fecha:</span> ${displayDate}</p>
-                        
-                        <h2 style="color: #000; font-size: 1.2em; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Actividades Previas</h2>
-                        <p><span class="label">Evitó estimulantes:</span> ${boolToStr(registro.evitarEstimulantes)}</p>
-                        <p><span class="label">Evitó ejercicio intenso cerca de dormir:</span> ${boolToStr(registro.evitarEjercicioIntenso)}</p>
-                        <p><span class="label">Evitó alimentos abundantes antes de acostarse:</span> ${boolToStr(registro.evitarAlimentosAbundantes)}</p>
-                        <p><span class="label">Evitó exposición a luz azul antes de dormir:</span> ${boolToStr(registro.evitarExposicionLuz)}</p>
-                        <p><span class="label">Manejo de estrés y preocupación:</span> ${boolToStr(registro.evitarEstresPreocupacion)}</p>
-
-                        <h2 style="color: #000; font-size: 1.2em; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Detalles del Sueño</h2>
-                        <p><span class="label">Hora de Ir a la Cama (intento de dormir):</span> ${formatTimeToAMPM(registro.horaIrCama)}</p>
-                        <p><span class="label">Actividades en la Cama:</span><br>${(registro.actividadesCama || 'N/A').replace(/\n/g, '<br>')}</p>
-                        <p><span class="label">Pensamientos/Emociones al No Dormir:</span><br>${(registro.pensamientosEmocionesNoDormir || 'N/A').replace(/\n/g, '<br>')}</p>
-                        <p><span class="label">¿Se Levantó de la cama?:</span> ${boolToStr(registro.meLevanteCama)}</p>
-                        ${registro.meLevanteCama ? `
-                            <p><span class="label">Hora de Salir de la Cama:</span> ${formatTimeToAMPM(registro.horaSalirCama)}</p>
-                            <p><span class="label">Actividad Realizada al Salir de la Cama:</span><br>${(registro.actividadSalirCama || 'N/A').replace(/\n/g, '<br>')}</p>
-                            <p><span class="label">Hora de Regresar a la Cama:</span> ${formatTimeToAMPM(registro.horaRegresarCama)}</p>
-                        ` : ''}
-                        <p><span class="label">Hora de Dormir (aproximada):</span> ${formatTimeToAMPM(registro.horaDormirFinalmente)}</p>
-                        <p><span class="label">Hora de Levantarse (fija por la mañana):</p> ${formatTimeToAMPM(registro.horaLevantarseFija)}</p>
-                        <p><span class="label">Calidad del Sueño (1-5):</span> ${registro.calidadSueno || 'N/A'} / 5</p>
-
-                        <h2 style="color: #000; font-size: 1.2em; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Retroalimentación</h2>
-                        <p><span class="label">Intervenciones Utilizadas:</span><br>${(registro.intervencionesUtilizadas || 'N/A').replace(/\n/g, '<br>')}</p>
-                        <p><span class="label">Efectividad de la Intervención (1-5):</span> ${registro.efectividadIntervencion || 'N/A'} / 5</p>
-                        <p><span class="label">Notas Adicionales:</span><br>${(registro.notasAdicionales || 'N/A').replace(/\n/g, '<br>')}</p>
-                    </div>
-                `;
-            }
-            
-            async function generatePdfImage(registrosToPreview) {
-                let combinedHtml = '';
-                registrosToPreview.forEach(reg => {
-                    combinedHtml += getRegistroAsHTML(reg);
-                });
-
-                const tempDiv = document.createElement('div');
-                tempDiv.style.position = 'absolute';
-                tempDiv.style.left = '-9999px';
-                tempDiv.style.width = '750px';
-                tempDiv.innerHTML = combinedHtml;
-                document.body.appendChild(tempDiv);
-                
-                const canvas = await html2canvas(tempDiv, {
-                    scale: 1.5,
-                    useCORS: true,
-                    logging: false,
-                    width: tempDiv.scrollWidth,
-                    height: tempDiv.scrollHeight,
-                    windowWidth: tempDiv.scrollWidth,
-                    windowHeight: tempDiv.scrollHeight
-                });
-                
-                document.body.removeChild(tempDiv);
-                return canvas.toDataURL('image/png');
-            }
-
-            async function showPdfPreview(registrosToPreview) {
-                pdfPreviewArea.innerHTML = '<p>Generando previsualización...</p>';
-                pdfPreviewModal.style.display = 'flex';
-                
-                try {
-                    const imageDataUrl = await generatePdfImage(registrosToPreview);
-                    pdfPreviewArea.innerHTML = `<img src="${imageDataUrl}" alt="Previsualización del PDF">`;
-                } catch (error) {
-                    console.error("Error generando previsualización:", error);
-                    pdfPreviewArea.innerHTML = '<p>Error al generar la previsualización. Intente de nuevo.</p>';
-                }
-            }
-            
-            closePreviewModalBtn.addEventListener('click', () => pdfPreviewModal.style.display = 'none');
-            closePreviewModalFooterBtn.addEventListener('click', () => pdfPreviewModal.style.display = 'none');
-            window.addEventListener('click', (event) => {
-                if (event.target == pdfPreviewModal) {
-                    pdfPreviewModal.style.display = 'none';
-                }
-            });
-
-            downloadPdfActualBtn.addEventListener('click', async () => {
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF('p', 'pt', 'a4');
-                
-                let registrosParaDescargar = [];
-                let baseFileName = "Autorregistro_Insomnio";
-
-                if (allRegistrosForPdf) {
-                    registrosParaDescargar = [...registros].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
-                    if(registrosParaDescargar.length > 0) {
-                        const firstDate = new Date(registrosParaDescargar[0].fecha).toLocaleDateString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
-                        const lastDate = new Date(registrosParaDescargar[registrosParaDescargar.length - 1].fecha).toLocaleDateString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
-                        baseFileName = `Todos_Autorregistros_Insomnio_${registrosParaDescargar[0].nombre || 'Usuario'}_${firstDate}_a_${lastDate}`;
-                    }
-                } else if (currentRegistroForPdf) {
-                    registrosParaDescargar = [currentRegistroForPdf];
-                    const recordDate = new Date(currentRegistroForPdf.fecha).toLocaleDateString('es-ES', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
-                    baseFileName = `Autorregistro_Insomnio_${recordDate}_${currentRegistroForPdf.nombre || 'Usuario'}`;
-                } else {
-                    alert("No hay registro seleccionado para descargar.");
-                    return;
-                }
-
-                if (registrosParaDescargar.length === 0) {
-                    alert("No hay registros para exportar.");
-                    return;
-                }
-                
-                const imageDataUrl = await generatePdfImage(registrosParaDescargar);
-                
-                const imgProps = pdf.getImageProperties(imageDataUrl);
-                const pdfWidth = pdf.internal.pageSize.getWidth();
-                const imgWidth = pdfWidth - 40;
-                const imgHeight = (imgProps.height * imgWidth) / imgProps.width;
-                const pageHeight = pdf.internal.pageSize.getHeight() - 40;
-
-                let heightLeft = imgHeight;
-                let position = 0;
-
-                pdf.addImage(imageDataUrl, 'PNG', 20, position + 20, imgWidth, imgHeight);
-                heightLeft -= pageHeight;
-
-                while (heightLeft > 0) {
-                    position -= pageHeight;
-                    pdf.addPage();
-                    pdf.addImage(imageDataUrl, 'PNG', 20, position + 20, imgWidth, imgHeight);
-                    heightLeft -= pageHeight;
-                }
-                
-                pdf.save(`${baseFileName}.pdf`);
-                pdfPreviewModal.style.display = 'none';
-            });
-
-            exportarTodosConPreviewBtn.addEventListener('click', () => {
-                if (registros.length === 0) {
-                    alert("No hay registros para exportar.");
-                    return;
-                }
-                const sortedRegistros = [...registros].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
-                allRegistrosForPdf = true;
-                currentRegistroForPdf = null;
-                showPdfPreview(sortedRegistros);
-            });
-            
-            renderRegistros();
-        });
-    </script>
+    <!-- Enlace al archivo JavaScript -->
+    <script src="js/app.js?v=1.1"></script>
 </body>
+
 </html>
